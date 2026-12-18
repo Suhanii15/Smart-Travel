@@ -140,3 +140,5 @@ export const CompletedCard = ({id, image, title, date, travelers, onDelete}) => 
   </div> 
   
 
+      );
+    };
