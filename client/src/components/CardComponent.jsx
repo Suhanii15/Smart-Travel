@@ -120,7 +120,8 @@ export const CompletedCard = ({id, image, title, date, travelers, onDelete}) => 
             Delete trip
           </button>
         </div>
-        </div>}
+        }
+        </div>
       </div>
 
       <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-gray-700">
@@ -136,6 +137,6 @@ export const CompletedCard = ({id, image, title, date, travelers, onDelete}) => 
 
       </div>
     </div>
-  </div>
-)
-}
+  </div> 
+  
+
