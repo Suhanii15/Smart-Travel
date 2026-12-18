@@ -247,8 +247,17 @@ GOOGLE_CLIENT_ID=
 
 GOOGLE_CLIENT_SECRET=
 
-GOOGLE_CALLBACK_URL=
+GOOGLE_CALLBACK_URL=http://localhost:5000/api/auth/google/callback
+
+CLIENT_URL=http://localhost:5173
 ```
+
+For local development, add `http://localhost:5000/api/auth/google/callback`
+to the Google OAuth client's authorized redirect URIs. In production, set
+`GOOGLE_CALLBACK_URL` to the backend's public URL followed by
+`/api/auth/google/callback`, and set `CLIENT_URL` to the deployed frontend
+origin. The Vercel build uses `VITE_BACKEND_URL` from `client/.env.production`;
+set it to the backend's public origin if deploying a different backend.
 
 Start backend:
 
@@ -265,11 +274,19 @@ cd client
 npm install
 ```
 
+Create `client/.env` with the local backend URL:
+
+```env
+VITE_BACKEND_URL=http://localhost:5000
+```
+
 Start frontend:
 
 ```bash
 npm run dev
 ```
+
+Restart the Vite dev server after changing `.env` values.
 
 ---
 

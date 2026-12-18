@@ -6,4 +6,5 @@
 
   GOOGLE_CLIENT_ID= YOUR_GOOGLE_CLIENT-ID
 GOOGLE_CLIENT_SECRET= YOUR_GOOGLE_CLIENT_SECRET
-# GOOGLE_CALLBACK_URL is auto-detected from the request — no need to set it
+GOOGLE_CALLBACK_URL=http://localhost:5000/api/auth/google/callback
+CLIENT_URL=http://localhost:5173

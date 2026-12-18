@@ -39,7 +39,8 @@ const SignUp = async(req,res) =>{
   return  res.json({
         success:true,
         token,
-        newUser:{
+        user:{
+            _id:newUser._id,
             id:newUser._id,
             name:newUser.name,
             email:newUser.email
@@ -87,6 +88,7 @@ const login=async(req,res) => {
         success:true,
         token,
         user:{
+        _id:user._id,
         id:user.id,
         name:user.name,
         email:user.email
@@ -116,6 +118,7 @@ const getUser = async(req,res)=>{
     return  res.json({
         success:true,
         user:{
+            _id:req.user._id,
             id:req.user.id,
             name:req.user.name,
             email:req.user.email

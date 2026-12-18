@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react'
+import { useState } from 'react'
 import loginp from '../assets/login.jpeg'
-import { useNavigate, useLocation } from 'react-router-dom'  
+import { useNavigate } from 'react-router-dom'
 import { AuthContext } from '../context/AuthContext';
 import { useContext } from 'react';
 
@@ -23,12 +23,12 @@ const[currState, setcurrState]=useState("Sign Up")
  const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({name,email,password}),
+        body: JSON.stringify(body),
     });
     const data = await res.json();
 
       if (data.success) {
-        loginUser(data.userData, data.token);
+        loginUser(data.user, data.token);
         Navigate("/mytrips"); // redirect after login/signup
       } else {
         alert(data.message);
