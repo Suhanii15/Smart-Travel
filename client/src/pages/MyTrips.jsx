@@ -10,14 +10,11 @@ import { useLocation } from 'react-router-dom';
 import axios from 'axios'
 import { useEffect } from 'react';
 import { getDestinationImage } from '../utils/getDestinationImage';
-import { AuthContext } from '../context/AuthContext';
-import { useContext } from 'react';
 import NotificationBell from '../components/NotificationBell';
 
 
 const MyTrips = () => {
   const location = useLocation();
-  const { user } = useContext(AuthContext);
   const [activeTab, setActiveTab]=useState(location.state?.initialTab || "UpcomingTrip");
   /*const trips ={
     UpcomingTrip: [
@@ -219,9 +216,7 @@ useEffect(() => {
       activeTab === 'Completed' && segregatedTrips.Completed.map(trip=>(
         <CompletedCard key={trip._id} id={trip._id} image={tripImages[trip._id]}
  title={trip.destination} date={formatTripDate(trip.startDate,trip.endDate)} travelers={trip.peopleCount}
- canDelete={trip.collaborators?.some((collaborator) =>
-   String(collaborator.user?._id || collaborator.user) === String(user?._id || user?.id) && collaborator.role === "admin"
- )} onDelete={deleteCompletedTrip}/>
+ onDelete={deleteCompletedTrip}/>
       )
       )
 

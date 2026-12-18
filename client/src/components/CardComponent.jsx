@@ -66,7 +66,7 @@ export const TripCard = ({id, image, title, location, date, travelers, price, da
   
 );
  }
-export const CompletedCard = ({id, image, title, date, travelers, onDelete, canDelete}) => {
+export const CompletedCard = ({id, image, title, date, travelers, onDelete}) => {
   const navigate=useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -101,7 +101,7 @@ export const CompletedCard = ({id, image, title, date, travelers, onDelete, canD
           <p className="text-slate-400 dark:text-gray-400 text-xs">{date}</p>
         </div>
 
-        {canDelete && <div className="relative" onClick={(event) => event.stopPropagation()}>
+        <div className="relative" onClick={(event) => event.stopPropagation()}>
         <button
           type="button"
           aria-label={`Trip options for ${title}`}
@@ -119,7 +119,7 @@ export const CompletedCard = ({id, image, title, date, travelers, onDelete, canD
           >
             Delete trip
           </button>
-        </div>}
+        </div>
         </div>}
       </div>
 
