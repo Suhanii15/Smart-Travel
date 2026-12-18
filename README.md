@@ -1,7 +1,7 @@
 # 🌍 SmartTravel – AI Powered Collaborative Travel Planner
 
 SmartTravel is a full-stack AI-powered travel planning platform that helps users create personalized itineraries, estimate trip budgets, collaborate with friends, and manage travel plans from a single dashboard.
-
+Website also have a progressive web app support for mobile devices and pcs making access to the platform easier by adding shortcut navigation.
 Built using the MERN stack with Gemini AI integration, Google OAuth authentication, and real-time collaboration features.
 
 ---
